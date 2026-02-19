@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Villa Azuréa · luxe éternel</title>
+  <!-- fonts & minimal reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f9f7f4;
+      color: #1f2a2e;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 12vw, 6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 350;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .section {
+      padding: 5rem 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-light {
+      background-color: #f9f7f4;
+    }
+
+    .section-dark {
+      background-color: #e9e2da; /* pierre chaude */
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* hero */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(217deg, rgba(10, 30, 45, 0.4), rgba(10, 30, 45, 0.1)), url('https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-overlay {
+      width: 100%;
+      background: linear-gradient(0deg, rgba(0,0,0,0.3) 0%, transparent 60%);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-weight: 300;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      font-weight: 200;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.8rem;
+      border: 1px solid white;
+      background: transparent;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      backdrop-filter: blur(3px);
+      border-radius: 0;
+    }
+
+    .btn-primary {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .btn-primary:hover {
+      background: white;
+      color: #1f2a2e;
+      border-color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #1f2a2e;
+      border-color: white;
+    }
+
+    /* navbar minimal */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      z-index: 100;
+      mix-blend-mode: difference;
+      color: white;
+      font-weight: 300;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      border-bottom: 1px solid white;
+    }
+
+    /* about */
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+      font-size: 1.3rem;
+      font-weight: 200;
+      line-height: 1.8;
+    }
+
+    .about-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: #7c685a;
+    }
+
+    .about-image {
+      flex: 1 1 400px;
+      height: 500px;
+      background: url('https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+    }
+
+    /* cartes chambres */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .room-card {
+      background: white;
+      padding: 0 0 2rem;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05);
+    }
+
+    .room-image {
+      height: 280px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .room-image.azur { background-image: url('https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+    .room-image.deluxe { background-image: url('https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+    .room-image.prestige { background-image: url('https://images.pexels.com/photos/279746/pexels-photo-279746.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+
+    .room-card h3 {
+      margin: 1.5rem 1.5rem 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    .room-card p {
+      margin: 0 1.5rem 1rem;
+      color: #3e4a4f;
+    }
+
+    .room-tags {
+      margin: 0 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      color: #a67b5b;
+      font-weight: 400;
+      text-transform: uppercase;
+      border-top: 1px solid #eee;
+      padding-top: 1rem;
+    }
+
+    /* restaurant */
+    .resto {
+      display: flex;
+      flex-wrap: wrap;
+      background: #1f2a2e;
+      color: #f0eae4;
+    }
+
+    .resto-text {
+      flex: 1 1 400px;
+      padding: 3rem;
+    }
+
+    .resto-text h2 {
+      color: #dbbc9b;
+      border-bottom: 1px solid #5f6b70;
+    }
+
+    .resto-image {
+      flex: 1 1 400px;
+      background: url('https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+      min-height: 400px;
+    }
+
+    .chef-signature {
+      font-size: 1.2rem;
+      margin-top: 2rem;
+      font-style: italic;
+      color: #dbbc9b;
+    }
+
+    /* services grille */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .service-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.5);
+    }
+
+    .service-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-item p {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    /* galerie mini */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: #ddd5ce;
+    }
+
+    .gallery-item {
+      flex: 1 1 250px;
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .g1 { background-image: url('https://images.pexels.com/photos/8412286/pexels-photo-8412286.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+    .g2 { background-image: url('https://images.pexels.com/photos/3756523/pexels-photo-3756523.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+    .g3 { background-image: url('https://images.pexels.com/photos/5200333/pexels-photo-5200333.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+    .g4 { background-image: url('https://images.pexels.com/photos/5240647/pexels-photo-5240647.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); }
+
+    /* témoignages */
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: center;
+      margin: 3rem 0;
+    }
+
+    .testimonial {
+      flex: 1 1 280px;
+      max-width: 350px;
+      font-style: normal;
+    }
+
+    blockquote {
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1.3;
+      quotes: "„" "“" "‚" "‘";
+      color: #2f3a40;
+    }
+
+    blockquote::before {
+      content: "„";
+      font-size: 4rem;
+      line-height: 0.8;
+      color: #b8a28e;
+      margin-right: 5px;
+      vertical-align: sub;
+    }
+
+    .author {
+      margin-top: 1.5rem;
+      font-weight: 200;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    /* CTA final */
+    .cta-final {
+      background: linear-gradient(127deg, #1f2a2e 0%, #2f3e44 100%);
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .cta-final h2 {
+      border-bottom: 1px solid #9e7b5f;
+      color: white;
+      font-size: 4rem;
+    }
+
+    .cta-final .btn-primary {
+      background: transparent;
+      border-color: #dbbc9b;
+      color: #dbbc9b;
+      font-size: 1.1rem;
+      padding: 1.2rem 4rem;
+      margin-top: 2rem;
+    }
+
+    .cta-final .btn-primary:hover {
+      background: #dbbc9b;
+      color: #1f2a2e;
+    }
+
+    .small-note {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #b8a28e;
+    }
+
+    footer {
+      background: #141c1f;
+      color: #8f9b9f;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 1rem;
+      }
+      .nav-links {
+        display: none; /* keep minimal, hero buttons suffice */
+      }
+      .hero p {
+        font-size: 1.2rem;
+      }
+      .section {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- navigation ultra légère -->
+  <nav class="navbar">
+    <span class="logo">Villa Azuréa</span>
+    <div class="nav-links">
+      <a href="#">L'HÔTEL</a>
+      <a href="#">CHAMBRES</a>
+      <a href="#">RESTAURANT</a>
+      <a href="#">RÉSERVER</a>
+    </div>
+  </nav>
+
+  <!-- HERO section -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>L'éclat du vide,<br>le souffle de la mer.</h1>
+      <p>Perché sur les falaises de la Côte, un havre où le temps suspend son vol.</p>
+      <div class="btn-group">
+        <a href="#" class="btn btn-primary">RÉSERVER MAINTENANT</a>
+        <a href="#" class="btn btn-outline">DÉCOUVRIR L'HÔTEL</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section section-light">
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="about-highlight">Là où la lumière dansait déjà avant que l'homme ne pose la pierre.</span>
+        <p style="margin-top:2rem;">Perchée sur son promontoire, Villa Azuréa ne domine pas la mer : elle l'épouse. Ici, chaque lever de soleil est une promesse, chaque coucher une confidence. Loin de l'agitation du monde, nous avons imaginé un sanctuaire où le luxe se mesure au silence, à la caresse du vent, et à l'intensité de l'instant présent.</p>
+        <p style="margin-top:1.5rem;">Bienvenue dans votre écrin.</p>
+      </div>
+      <div class="about-image"></div>
+    </div>
+  </section>
+
+  <!-- CHAMBRES & SUITES -->
+  <section class="section section-dark">
+    <div class="container">
+      <h2>Chambres & Suites</h2>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <div class="room-image azur"></div>
+          <h3>Suite Plongeante "Azur"</h3>
+          <p>S'endormir au rythme des vagues. 80m² de pur suspens architectural. Baie vitrée sur l'infini, salle de marbre blanc, terrasse en porte-à-faux.</p>
+          <div class="room-tags">Vue Mer · Terrasse 25m² · Baignoire îlot</div>
+        </div>
+        <div class="room-card">
+          <div class="room-image deluxe"></div>
+          <h3>Chambre Deluxe "Pinède"</h3>
+          <p>Le nid douillet niché dans la garrigue. Odeur du pin mêlée aux embruns, équilibre parfait entre ombre et lumière.</p>
+          <div class="room-tags">Douche italienne · Jardin sec · Literie sur-mesure</div>
+        </div>
+        <div class="room-card">
+          <div class="room-image prestige"></div>
+          <h3>Suite Prestige "Duo"</h3>
+          <p>Séparée par un paravent de verre dépoli, allie espace de vie design et chambre cocon. Pour ceux qui voyagent sans jamais se quitter.</p>
+          <div class="room-tags">Salon privé · Double exposition · Accès Lounge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANT & EXPÉRIENCE CULINAIRE -->
+  <section class="resto">
+    <div class="resto-text">
+      <h2>L'Or Bleue</h2>
+      <span style="font-size:1.2rem; letter-spacing:3px; color:#dbbc9b;">RESTAURANT GASTRONOMIQUE</span>
+      <p style="margin: 2rem 0; font-size:1.2rem;">Une table face au large. Guidé par les vents et les marées, le Chef Julian Marceau sublime le patrimoine marin dans un écrin de verre et de lumière. Une cuisine instinctive, où l'iode rencontre les herbes sauvages du maquis.</p>
+      <p>Menu Dégustation "Vent d'Est" · accords mets et grands crus · Terrasse les pieds dans l'eau</p>
+      <div class="chef-signature">— Julian Marceau, Chef</div>
+    </div>
+    <div class="resto-image"></div>
+  </section>
+
+  <!-- SERVICES & COMMODITÉS -->
+  <section class="section section-light">
+    <div class="container">
+      <h2>Services & bien-être</h2>
+      <div class="services-grid">
+        <div class="service-item"><h4>Spa Néréides</h4><p>Rituels signés [Marque de Luxe], hammam, sauna, massages dans une pénombre bienveillante.</p></div>
+        <div class="service-item"><h4>Piscine à débordement</h4><p>Nager vers l’horizon. La piscine chauffée se confond avec la mer.</p></div>
+        <div class="service-item"><h4>Rooftop Sunset</h4><p>Bar à champagne, vue à 360°, DJ set discret.</p></div>
+        <div class="service-item"><h4>Conciergerie Privée</h4><p>Votre souhait est notre horizon. Yacht, villages perchés, visites privées.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE IMMERSIVE (mini 4 visuels) -->
+  <div class="gallery">
+    <div class="gallery-item g1"></div>
+    <div class="gallery-item g2"></div>
+    <div class="gallery-item g3"></div>
+    <div class="gallery-item g4"></div>
+  </div>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section section-light">
+    <div class="container">
+      <h2>Partages d'âmes</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <blockquote>Le temps s’est arrêté. Nous étions suspendus, littéralement, entre ciel et mer. Le service est d’une discrétion rare, presque deviné.</blockquote>
+          <div class="author">— Éléonore D.</div>
+        </div>
+        <div class="testimonial">
+          <blockquote>Le rooftop est une expérience en soi. Prendre un verre en regardant le soleil disparaître est un moment de grâce absolu.</blockquote>
+          <div class="author">— James A., London</div>
+        </div>
+        <div class="testimonial">
+          <blockquote>Chaque détail est pensé, du rituel du coucher à la fragrance du spa. Une parenthèse hors du monde.</blockquote>
+          <div class="author">— Victoire S.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEL À L'ACTION FINAL PUISSANT -->
+  <section class="cta-final">
+    <div class="container">
+      <h2>L’horizon vous attend.</h2>
+      <p style="font-size:1.5rem; margin:2rem 0; font-weight:200; max-width:700px; margin-left:auto; margin-right:auto;">Pourquoi rêver encore quand il suffit de réserver ? Notre équipe est prête à vous accueillir pour un séjour qui gravera votre mémoire dans la lumière du Sud.</p>
+      <a href="#" class="btn btn-primary">RÉSERVER VOTRE SÉJOUR</a>
+      <div class="small-note">Offre exclusive : Petit-déjeuner offert pour toute réservation directe.</div>
+    </div>
+  </section>
+
+  <!-- footer discret -->
+  <footer>
+    <p>VILLA AZURÉA · 5 étoiles · Réserve de Bandol · +33 (0)4 00 00 00 00 · reservations@villaazurea.com</p>
+    <p style="margin-top:1rem;">© Villa Azuréa — l'âme méditerranéenne</p>
+  </footer>
+</body>
+</html>
